@@ -103,6 +103,8 @@ npm run deploy       # astro build && wrangler pages deploy (Cloudflare Pages)
 
 oriz Convert is an installable PWA (`@vite-pwa/astro`) and works offline after first load. It can be packaged for the Play Store / app stores via [PWABuilder](https://www.pwabuilder.com) — see [`PWABUILDER.md`](./PWABUILDER.md).
 
+The v2 integration uses the named `AstroPWAIntegration` export and `generateSW` options. Build globs precache the manifest and icons; `includeAssets` adds the explicit asset-links file without duplicating those entries. Pull requests run the conversion tests and production PWA build; Cloudflare deployment runs only from `main`, never from a pull request.
+
 ## Screenshots
 
 _Desktop and mobile screenshots live in [`public/screenshots/`](./public/screenshots/) and are wired into the PWA manifest._
