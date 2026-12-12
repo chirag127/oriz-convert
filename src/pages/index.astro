@@ -4,14 +4,11 @@ import ConverterApp from '../components/ConverterApp.tsx'
 ---
 
 <Base>
-  <div class="hero">
-    <p class="hero__eyebrow">Transmutation Lab</p>
-    <h1 class="hero__title">Free online <em>converter</em></h1>
-    <p class="hero__sub">
-      CSV, JSON, YAML, XML, units, number bases and color formats — converted instantly in your browser.
-      No upload, no signup, nothing stored. Everything runs on your machine.
+  <div class="space-y-2">
+    <h1 class="text-3xl font-bold tracking-tight sm:text-4xl">Free online converter</h1>
+    <p class="text-lg text-muted-foreground">
+      CSV, JSON, YAML, XML, units, number bases and color formats, converted instantly in your browser. No upload, no signup, nothing stored.
     </p>
   </div>
-
   <ConverterApp client:load />
 </Base>

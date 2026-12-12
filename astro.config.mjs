@@ -30,8 +30,8 @@ export default defineConfig({
         dir: 'ltr',
         description: 'Transmute data between CSV, JSON, YAML, XML. Convert units, number bases, and color formats. 100% client-side.',
         categories: ['tools'],
-        background_color: '#0d0716',
-        theme_color: '#0d0716',
+        background_color: '#ffffff',
+        theme_color: '#ffffff',
         icons: [
           { src: '/icons/icon-192.png', sizes: '192x192', type: 'image/png', purpose: 'any' },
           { src: '/icons/icon-256.png', sizes: '256x256', type: 'image/png', purpose: 'any' },

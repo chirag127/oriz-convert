@@ -44,7 +44,7 @@ export default function BaseConverter() {
           className="input"
           value={input}
           onChange={(e) => setInput(e.target.value)}
-          style={{ width: '16rem', fontFamily: 'var(--oz-font-mono)' }}
+          style={{ width: '16rem', fontFamily: 'var(--font-mono)' }}
           placeholder="e.g. 255, 0xff, 0b1010"
         />
         <label className="hint" htmlFor="bb">

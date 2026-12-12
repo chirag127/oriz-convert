@@ -34,7 +34,7 @@ export default function ColorConverter() {
           className="input"
           value={input}
           onChange={(e) => setInput(e.target.value)}
-          style={{ width: '20rem', fontFamily: 'var(--oz-font-mono)' }}
+          style={{ width: '20rem', fontFamily: 'var(--font-mono)' }}
           placeholder="#7c3aed · rgb(124,58,237) · hsl(262,83%,58%)"
         />
         <input

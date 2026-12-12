@@ -156,7 +156,7 @@ export default function DataConverter() {
 
       <div className="ai">
         <div className="ai__head">
-          <strong style={{ fontFamily: 'var(--oz-font-display)' }}>AI insight</strong>
+          <strong>AI insight</strong>
           <span className="hint">optional — describe the data or infer a JSON schema</span>
           <span style={{ marginLeft: 'auto', display: 'flex', gap: '0.5rem' }}>
             <button className="btn btn--gold" onClick={() => ai('explain')} disabled={aiBusy || !input.trim()}>

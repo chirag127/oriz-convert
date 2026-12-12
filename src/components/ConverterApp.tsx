@@ -1,38 +1,54 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import DataConverter from './DataConverter'
 import UnitConverter from './UnitConverter'
 import BaseConverter from './BaseConverter'
 import ColorConverter from './ColorConverter'
+import { TOOLS, type ToolId } from '../lib/tools'
 
-type Tool = 'data' | 'units' | 'bases' | 'color'
-
-const TABS: { id: Tool; label: string }[] = [
-  { id: 'data', label: 'Data · CSV/JSON/YAML/XML' },
-  { id: 'units', label: 'Units' },
-  { id: 'bases', label: 'Number bases' },
-  { id: 'color', label: 'Color' },
-]
+const isTool = (s: string): s is ToolId => TOOLS.some((t) => t.id === s)
 
 export default function ConverterApp() {
-  const [tool, setTool] = useState<Tool>('data')
+  const [tool, setTool] = useState<ToolId>('data')
+
+  useEffect(() => {
+    const sync = () => {
+      const h = location.hash.slice(1)
+      if (isTool(h)) setTool(h)
+    }
+    sync()
+    addEventListener('hashchange', sync)
+    return () => removeEventListener('hashchange', sync)
+  }, [])
+
+  const pick = (id: ToolId) => {
+    setTool(id)
+    history.replaceState(null, '', `#${id}`)
+  }
+
   return (
-    <section>
-      <div className="tabs" role="tablist" aria-label="Converter type">
-        {TABS.map((t) => (
+    <section className="mt-6">
+      <div className="tool-grid" role="tablist" aria-label="Converter type">
+        {TOOLS.map((t) => (
           <button
             key={t.id}
             role="tab"
-            className="tab"
+            className="tool-card"
             aria-selected={tool === t.id}
             aria-controls={`panel-${t.id}`}
             id={`tab-${t.id}`}
-            onClick={() => setTool(t.id)}
+            onClick={() => pick(t.id)}
           >
-            {t.label}
+            <span className="tool-card__name">{t.label}</span>
+            <span className="tool-card__brief">{t.brief}</span>
           </button>
         ))}
       </div>
-      <div role="tabpanel" id={`panel-${tool}`} aria-labelledby={`tab-${tool}`}>
+      <div
+        role="tabpanel"
+        id={`panel-${tool}`}
+        aria-labelledby={`tab-${tool}`}
+        className="mt-6 overflow-x-auto rounded-xl border bg-card p-4 shadow-xs sm:p-6"
+      >
         {tool === 'data' && <DataConverter />}
         {tool === 'units' && <UnitConverter />}
         {tool === 'bases' && <BaseConverter />}
