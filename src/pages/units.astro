@@ -1,0 +1,11 @@
+---
+import Base from '../layouts/Base.astro'
+import UnitsTool from '../tools-extra/UnitsTool.tsx'
+---
+<Base title="Unit converter - length, mass, area, volume, speed, temperature | Oriz Convert" description="Free unit converter for length, mass, area, volume, speed, time, temperature, data, pressure and energy. Includes bigha, tola, acre and quintal. Runs in your browser.">
+  <div class="space-y-2">
+    <h1 class="text-3xl font-bold tracking-tight sm:text-4xl">Unit converter</h1>
+    <p class="text-lg text-muted-foreground">Ten categories, including Indian units such as bigha, tola and quintal. Nothing leaves your browser.</p>
+  </div>
+  <div class="mt-6"><UnitsTool client:load /></div>
+</Base>

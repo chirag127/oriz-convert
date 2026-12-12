@@ -1,0 +1,11 @@
+---
+import Base from '../layouts/Base.astro'
+import WordCounterTool from '../tools-extra/WordCounterTool.tsx'
+---
+<Base title="Word counter - words, characters, reading time | Oriz Convert" description="Free word counter. Count words, characters, sentences and paragraphs, see reading time and top keywords, and check a character limit. Works in any language. Runs in your browser.">
+  <div class="space-y-2">
+    <h1 class="text-3xl font-bold tracking-tight sm:text-4xl">Word counter</h1>
+    <p class="text-lg text-muted-foreground">Words, characters, sentences, reading time and top words. Works with Hindi and other languages. Nothing leaves your browser.</p>
+  </div>
+  <div class="mt-6"><WordCounterTool client:load /></div>
+</Base>
