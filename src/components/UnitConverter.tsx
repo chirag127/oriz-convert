@@ -1,6 +1,16 @@
+import {
+  Alert,
+  Input,
+  Label,
+  NativeSelect,
+  NativeSelectOption,
+  Tabs,
+  TabsList,
+  TabsTrigger,
+} from '@chirag127/oriz-shell'
 import { useMemo, useState } from 'react'
-import { UNITS, TEMP_UNITS, convertUnit, convertTemp, type UnitCategory } from '../lib/units'
-import { useCopy } from './Transmute'
+import { convertTemp, convertUnit, TEMP_UNITS, UNITS, type UnitCategory } from '../lib/units'
+import { CopyTile, useCopy } from './Transmute'
 
 const CATS: { id: UnitCategory; label: string }[] = [
   { id: 'length', label: 'Length' },
@@ -43,52 +53,34 @@ export default function UnitConverter() {
 
   return (
     <div>
-      <div className="controls">
-        {CATS.map((c) => (
-          <button key={c.id} className="tab" aria-selected={cat === c.id} onClick={() => changeCat(c.id)}>
-            {c.label}
-          </button>
-        ))}
-      </div>
-      <div className="controls">
-        <label className="hint" htmlFor="uv">
-          Value
-        </label>
-        <input
-          id="uv"
-          className="input"
-          type="number"
-          value={value}
-          onChange={(e) => setValue(e.target.value)}
-          style={{ width: '9rem' }}
-        />
-        <label className="hint" htmlFor="uf">
-          From
-        </label>
-        <select id="uf" className="select" value={from} onChange={(e) => setFrom(e.target.value)}>
-          {list.map((u) => (
-            <option key={u.id} value={u.id}>
-              {u.label}
-            </option>
+      <Tabs value={cat} onValueChange={(v) => changeCat(v as UnitCategory)} className="mb-4">
+        <TabsList className="h-auto flex-wrap">
+          {CATS.map((c) => (
+            <TabsTrigger key={c.id} value={c.id}>
+              {c.label}
+            </TabsTrigger>
           ))}
-        </select>
+        </TabsList>
+      </Tabs>
+      <div className="controls">
+        <Label htmlFor="uv">Value</Label>
+        <Input id="uv" type="number" value={value} onChange={(e) => setValue(e.target.value)} className="w-36" />
+        <Label htmlFor="uf">From</Label>
+        <NativeSelect id="uf" value={from} onChange={(e) => setFrom(e.target.value)}>
+          {list.map((u) => (
+            <NativeSelectOption key={u.id} value={u.id}>
+              {u.label}
+            </NativeSelectOption>
+          ))}
+        </NativeSelect>
       </div>
 
       {isNaN(num) ? (
-        <div className="err">Enter a number.</div>
+        <Alert variant="destructive">Enter a number.</Alert>
       ) : (
         <div className="grid">
           {results.map((r) => (
-            <button
-              key={r.id}
-              className="card"
-              style={{ textAlign: 'left', cursor: 'pointer' }}
-              onClick={() => copy(fmt(r.out))}
-              title="Click to copy"
-            >
-              <div className="card__k">{r.label}</div>
-              <div className="card__v">{fmt(r.out)}</div>
-            </button>
+            <CopyTile key={r.id} label={r.label} value={fmt(r.out)} onCopy={copy} />
           ))}
         </div>
       )}

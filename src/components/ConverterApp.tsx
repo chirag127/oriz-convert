@@ -1,9 +1,10 @@
+import { Card, CardContent, Tabs, TabsContent, TabsList, TabsTrigger } from '@chirag127/oriz-shell'
 import { useEffect, useState } from 'react'
-import DataConverter from './DataConverter'
-import UnitConverter from './UnitConverter'
+import { TOOLS, type ToolId } from '../lib/tools'
 import BaseConverter from './BaseConverter'
 import ColorConverter from './ColorConverter'
-import { TOOLS, type ToolId } from '../lib/tools'
+import DataConverter from './DataConverter'
+import UnitConverter from './UnitConverter'
 
 const isTool = (s: string): s is ToolId => TOOLS.some((t) => t.id === s)
 
@@ -20,40 +21,40 @@ export default function ConverterApp() {
     return () => removeEventListener('hashchange', sync)
   }, [])
 
-  const pick = (id: ToolId) => {
+  const pick = (id: string) => {
+    if (!isTool(id)) return
     setTool(id)
     history.replaceState(null, '', `#${id}`)
   }
 
   return (
     <section className="mt-6">
-      <div className="tool-grid" role="tablist" aria-label="Converter type">
-        {TOOLS.map((t) => (
-          <button
-            key={t.id}
-            role="tab"
-            className="tool-card"
-            aria-selected={tool === t.id}
-            aria-controls={`panel-${t.id}`}
-            id={`tab-${t.id}`}
-            onClick={() => pick(t.id)}
-          >
-            <span className="tool-card__name">{t.label}</span>
-            <span className="tool-card__brief">{t.brief}</span>
-          </button>
-        ))}
-      </div>
-      <div
-        role="tabpanel"
-        id={`panel-${tool}`}
-        aria-labelledby={`tab-${tool}`}
-        className="mt-6 overflow-x-auto rounded-xl border bg-card p-4 shadow-xs sm:p-6"
-      >
-        {tool === 'data' && <DataConverter />}
-        {tool === 'units' && <UnitConverter />}
-        {tool === 'bases' && <BaseConverter />}
-        {tool === 'color' && <ColorConverter />}
-      </div>
+      <Tabs value={tool} onValueChange={pick}>
+        <TabsList className="grid h-auto w-full grid-cols-2 gap-1 lg:grid-cols-4" aria-label="Converter type">
+          {TOOLS.map((t) => (
+            <TabsTrigger key={t.id} value={t.id} className="flex-col items-start gap-0 whitespace-normal px-3 py-2 text-left">
+              <span className="font-semibold">{t.label}</span>
+              <span className="text-xs font-normal text-muted-foreground">{t.brief}</span>
+            </TabsTrigger>
+          ))}
+        </TabsList>
+        <Card className="mt-4 overflow-x-auto">
+          <CardContent>
+            <TabsContent value="data">
+              <DataConverter />
+            </TabsContent>
+            <TabsContent value="units">
+              <UnitConverter />
+            </TabsContent>
+            <TabsContent value="bases">
+              <BaseConverter />
+            </TabsContent>
+            <TabsContent value="color">
+              <ColorConverter />
+            </TabsContent>
+          </CardContent>
+        </Card>
+      </Tabs>
     </section>
   )
 }

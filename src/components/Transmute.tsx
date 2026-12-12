@@ -1,10 +1,20 @@
+import { Button } from '@chirag127/oriz-shell'
 import { useState } from 'react'
 
 export function TransmuteButton({ busy, onClick, title }: { busy: boolean; onClick: () => void; title: string }) {
   return (
-    <button className="transmute" data-busy={busy} onClick={onClick} disabled={busy} title={title} aria-label={title}>
+    <Button
+      type="button"
+      size="icon-lg"
+      className="size-12 rounded-full text-xl"
+      data-busy={busy}
+      onClick={onClick}
+      disabled={busy}
+      title={title}
+      aria-label={title}
+    >
       <span aria-hidden="true">{busy ? '…' : '⇌'}</span>
-    </button>
+    </Button>
   )
 }
 
@@ -18,4 +28,20 @@ export function useCopy(): [boolean, (text: string) => void] {
     })
   }
   return [copied, copy]
+}
+
+/** Click-to-copy result tile built from the shadcn Button. */
+export function CopyTile({ label, value, onCopy }: { label: string; value: string; onCopy: (v: string) => void }) {
+  return (
+    <Button
+      type="button"
+      variant="outline"
+      className="h-auto flex-col items-start gap-1 whitespace-normal p-4 text-left"
+      onClick={() => onCopy(value)}
+      title="Click to copy"
+    >
+      <span className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">{label}</span>
+      <span className="break-all font-mono text-lg font-normal">{value}</span>
+    </Button>
+  )
 }

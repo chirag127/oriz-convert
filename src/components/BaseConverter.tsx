@@ -1,6 +1,7 @@
+import { Alert, Input, Label, NativeSelect, NativeSelectOption } from '@chirag127/oriz-shell'
 import { useMemo, useState } from 'react'
 import { convertBases } from '../lib/bases'
-import { useCopy } from './Transmute'
+import { CopyTile, useCopy } from './Transmute'
 
 const BASES = [
   { id: 2, label: 'Binary (2)' },
@@ -36,43 +37,33 @@ export default function BaseConverter() {
   return (
     <div>
       <div className="controls">
-        <label className="hint" htmlFor="bi">
-          Number
-        </label>
-        <input
+        <Label htmlFor="bi">Number</Label>
+        <Input
           id="bi"
-          className="input"
           value={input}
           onChange={(e) => setInput(e.target.value)}
-          style={{ width: '16rem', fontFamily: 'var(--font-mono)' }}
+          className="w-64 font-mono"
           placeholder="e.g. 255, 0xff, 0b1010"
         />
-        <label className="hint" htmlFor="bb">
-          Input base
-        </label>
-        <select id="bb" className="select" value={base} onChange={(e) => setBase(Number(e.target.value))}>
+        <Label htmlFor="bb">Input base</Label>
+        <NativeSelect id="bb" value={base} onChange={(e) => setBase(Number(e.target.value))}>
           {BASES.map((b) => (
-            <option key={b.id} value={b.id}>
+            <NativeSelectOption key={b.id} value={b.id}>
               {b.label}
-            </option>
+            </NativeSelectOption>
           ))}
-        </select>
+        </NativeSelect>
       </div>
 
-      {result && !result.ok && <div className="err">{result.err}</div>}
+      {result && !result.ok && (
+        <Alert variant="destructive" className="font-mono">
+          {result.err}
+        </Alert>
+      )}
       {result?.ok && (
         <div className="grid">
           {rows.map((r) => (
-            <button
-              key={r.k}
-              className="card"
-              style={{ textAlign: 'left', cursor: 'pointer' }}
-              onClick={() => copy(r.v)}
-              title="Click to copy"
-            >
-              <div className="card__k">{r.k}</div>
-              <div className="card__v">{r.v}</div>
-            </button>
+            <CopyTile key={r.k} label={r.k} value={r.v} onCopy={copy} />
           ))}
         </div>
       )}

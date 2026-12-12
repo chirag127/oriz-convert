@@ -1,3 +1,4 @@
+import { Alert, Button, Card, CardContent, Label, NativeSelect, NativeSelectOption, Textarea } from '@chirag127/oriz-shell'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { onDropZone, downloadBlob, formatBytes, readAsText } from '@chirag127/oz-file'
 import { convertData, FORMAT_LABELS, type DataFormat } from '../lib/dataformats'
@@ -81,29 +82,25 @@ export default function DataConverter() {
   return (
     <div>
       <div className="controls">
-        <label className="hint" htmlFor="fromFmt">
-          From
-        </label>
-        <select id="fromFmt" className="select" value={from} onChange={(e) => setFrom(e.target.value as DataFormat)}>
+        <Label htmlFor="fromFmt">From</Label>
+        <NativeSelect id="fromFmt" value={from} onChange={(e) => setFrom(e.target.value as DataFormat)}>
           {FORMATS.map((f) => (
-            <option key={f} value={f}>
+            <NativeSelectOption key={f} value={f}>
               {FORMAT_LABELS[f]}
-            </option>
+            </NativeSelectOption>
           ))}
-        </select>
-        <label className="hint" htmlFor="toFmt">
-          To
-        </label>
-        <select id="toFmt" className="select" value={to} onChange={(e) => setTo(e.target.value as DataFormat)}>
+        </NativeSelect>
+        <Label htmlFor="toFmt">To</Label>
+        <NativeSelect id="toFmt" value={to} onChange={(e) => setTo(e.target.value as DataFormat)}>
           {FORMATS.map((f) => (
-            <option key={f} value={f}>
+            <NativeSelectOption key={f} value={f}>
               {FORMAT_LABELS[f]}
-            </option>
+            </NativeSelectOption>
           ))}
-        </select>
-        <button className="btn" onClick={swap} title="Swap direction">
+        </NativeSelect>
+        <Button type="button" variant="outline" onClick={swap} title="Swap direction">
           ⇄ Swap
-        </button>
+        </Button>
         <span className="hint">{formatBytes(new Blob([input]).size)} in</span>
       </div>
 
@@ -111,13 +108,13 @@ export default function DataConverter() {
         <div className="pane">
           <div className="pane__head">
             <span className="pane__label">Source · {FORMAT_LABELS[from]}</span>
-            <button className="btn" onClick={() => setInput('')}>
+            <Button type="button" variant="outline" size="sm" onClick={() => setInput('')}>
               Clear
-            </button>
+            </Button>
           </div>
-          <textarea
+          <Textarea
             ref={dropRef}
-            className="field"
+            className="min-h-80 font-mono"
             value={input}
             spellCheck={false}
             onChange={(e) => setInput(e.target.value)}
@@ -134,16 +131,16 @@ export default function DataConverter() {
           <div className="pane__head">
             <span className="pane__label">Result · {FORMAT_LABELS[to]}</span>
             <span style={{ display: 'flex', gap: '0.5rem' }}>
-              <button className="btn" onClick={() => copy(output)} disabled={!output}>
+              <Button type="button" variant="outline" size="sm" onClick={() => copy(output)} disabled={!output}>
                 {copied ? '✓ Copied' : 'Copy'}
-              </button>
-              <button className="btn" onClick={download} disabled={!output}>
+              </Button>
+              <Button type="button" variant="outline" size="sm" onClick={download} disabled={!output}>
                 Download
-              </button>
+              </Button>
             </span>
           </div>
-          <textarea
-            className="field field--out"
+          <Textarea
+            className="min-h-80 bg-muted font-mono"
             value={output}
             readOnly
             spellCheck={false}
@@ -152,25 +149,25 @@ export default function DataConverter() {
           />
         </div>
       </div>
-      {err && <div className="err">Error: {err}</div>}
+      {err && <Alert variant="destructive" className="mt-2 font-mono">Error: {err}</Alert>}
 
-      <div className="ai">
+      <Card size="sm" className="mt-6"><CardContent>
         <div className="ai__head">
           <strong>AI insight</strong>
           <span className="hint">optional — describe the data or infer a JSON schema</span>
           <span style={{ marginLeft: 'auto', display: 'flex', gap: '0.5rem' }}>
-            <button className="btn btn--gold" onClick={() => ai('explain')} disabled={aiBusy || !input.trim()}>
+            <Button type="button" size="sm" onClick={() => ai('explain')} disabled={aiBusy || !input.trim()}>
               {aiBusy ? <span className="spinner" /> : 'Explain data'}
-            </button>
-            <button className="btn" onClick={() => ai('schema')} disabled={aiBusy || !input.trim()}>
+            </Button>
+            <Button type="button" variant="outline" size="sm" onClick={() => ai('schema')} disabled={aiBusy || !input.trim()}>
               Infer schema
-            </button>
+            </Button>
           </span>
         </div>
         {aiBusy && <div className="ai__out">Transmuting insight…</div>}
         {aiOut && <div className="ai__out">{aiOut}</div>}
-        {aiErr && <div className="err">{aiErr}</div>}
-      </div>
+        {aiErr && <Alert variant="destructive" className="mt-2">{aiErr}</Alert>}
+      </CardContent></Card>
     </div>
   )
 }
