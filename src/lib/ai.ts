@@ -1,24 +1,30 @@
 /** Optional AI polish over oz-ai. Never required — core features work if this throws. */
-import { complete } from '@chirag127/oz-ai'
+import { createAiClient } from '@chirag127/oz-ai'
+
+/** One chat turn through the oz-ai provider chain. Personal data stays off logging tiers. */
+async function ask(system: string, prompt: string, signal?: AbortSignal): Promise<string> {
+  const client = createAiClient()
+  const stream = client.chat({
+    messages: [
+      { role: 'system', content: system },
+      { role: 'user', content: prompt },
+    ],
+    signal,
+    privacy: 'no-log',
+  })
+  return stream.text
+}
 
 /** Explain a pasted dataset in plain language. */
-export async function explainData(sample: string, opts?: { signal?: AbortSignal; model?: string }): Promise<string> {
+export async function explainData(sample: string, opts?: { signal?: AbortSignal }): Promise<string> {
   const prompt = `Describe this dataset in 3-5 short bullet points: what it represents, its fields/types, row count if tabular, and one notable observation. Data:\n\n${clip(sample)}`
-  return complete(prompt, {
-    system: 'You are a concise data analyst. Plain language, no preamble, bullet points only.',
-    signal: opts?.signal,
-    model: opts?.model,
-  })
+  return ask('You are a concise data analyst. Plain language, no preamble, bullet points only.', prompt, opts?.signal)
 }
 
 /** Infer a JSON Schema (draft-07) from sample data. Returns the schema as a string. */
-export async function inferSchema(sample: string, opts?: { signal?: AbortSignal; model?: string }): Promise<string> {
+export async function inferSchema(sample: string, opts?: { signal?: AbortSignal }): Promise<string> {
   const prompt = `Infer a JSON Schema (draft-07) for this sample data. Return ONLY the JSON schema, no prose, no code fences:\n\n${clip(sample)}`
-  const out = await complete(prompt, {
-    system: 'You output only valid JSON. No markdown, no explanation.',
-    signal: opts?.signal,
-    model: opts?.model,
-  })
+  const out = await ask('You output only valid JSON. No markdown, no explanation.', prompt, opts?.signal)
   return stripFences(out)
 }
 
