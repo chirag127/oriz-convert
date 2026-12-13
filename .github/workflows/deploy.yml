@@ -17,6 +17,9 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: read
+    defaults:
+      run:
+        working-directory: site
     steps:
       - uses: actions/checkout@v7
         with:
@@ -28,7 +31,7 @@ jobs:
 
       - name: "Resolve file deps to npm registry"
         run: |
-          sed -i 's|"file:\.\./design-system/packages/oz-ai"|"^0.3.1"|g; s|"file:\.\./design-system/packages/oz-chrome"|"^0.1.0"|g; s|"file:\.\./design-system/packages/oz-file"|"^0.1.0"|g; s|"file:\.\./design-system/packages/oz-tokens-base"|"^0.1.0"|g' package.json
+          sed -i 's|"file:[^"]*/oriz-design"|"^0.1.0"|g; s|"file:[^"]*/oriz-shell"|"^0.1.0"|g; s|"file:\.\./design-system/packages/oz-ai"|"^0.3.1"|g; s|"file:\.\./design-system/packages/oz-chrome"|"^0.1.0"|g; s|"file:\.\./design-system/packages/oz-file"|"^0.1.0"|g; s|"file:\.\./design-system/packages/oz-tokens-base"|"^0.1.0"|g' package.json
           rm -f package-lock.json
 
       - run: npm install --legacy-peer-deps
@@ -43,4 +46,4 @@ jobs:
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          command: pages deploy dist --project-name=oriz-convert --branch=main
+          command: pages deploy site/dist --project-name=oriz-convert --branch=main
