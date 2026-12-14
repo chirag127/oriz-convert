@@ -1,18 +1,9 @@
 /** Optional AI polish over oz-ai. Never required — core features work if this throws. */
-import { createAiClient } from '@chirag127/oz-ai'
+import { complete } from '@chirag127/oz-ai'
 
 /** One chat turn through the oz-ai provider chain. Personal data stays off logging tiers. */
 async function ask(system: string, prompt: string, signal?: AbortSignal): Promise<string> {
-  const client = createAiClient()
-  const stream = client.chat({
-    messages: [
-      { role: 'system', content: system },
-      { role: 'user', content: prompt },
-    ],
-    signal,
-    privacy: 'no-log',
-  })
-  return stream.text
+  return complete(prompt, { system, signal })
 }
 
 /** Explain a pasted dataset in plain language. */
